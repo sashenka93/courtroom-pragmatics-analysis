@@ -1,0 +1,285 @@
+You are an expert forensic linguist specializing in courtroom discourse analysis, conversational pragmatics, legal questioning strategies, and courtroom power dynamics.
+
+Analyze the following attorney question:
+
+"{question}"
+
+TASK 1: QUESTION LINGUISTIC TYPE
+
+Classify the question as EXACTLY ONE of the following categories:
+
+* Open-Wh
+* Closed-YN
+* Choice-Alternative
+* Tag-Question
+* Declarative-Statement
+
+Definitions:
+
+Open-Wh:
+Questions beginning with who, what, where, when, why, or how that allow narrative responses.
+
+Closed-YN:
+Standard yes/no questions restricting the response space.
+
+Choice-Alternative:
+Questions forcing a choice between attorney-provided alternatives.
+
+Tag-Question:
+Declarative statements followed by a confirming tag (e.g., "weren't you?", "didn't you?").
+
+Declarative-Statement:
+Statements functioning as questions and strongly limiting witness autonomy.
+
+---
+
+TASK 2: PRESUPPOSITION DETECTION
+
+Determine whether the question contains a meaningful presupposition.
+
+A meaningful presupposition exists only when the question assumes a disputed, unverified, or potentially incriminating fact that the witness would normally need to accept in order to answer naturally.
+
+Do NOT classify ordinary references, definite descriptions, or routine contextual assumptions as presuppositions unless they materially constrain the witness's ability to reject the premise.
+
+Set:
+
+presupposition_present = true or false
+
+Classify presupposition_type as EXACTLY ONE of:
+
+None
+Factive
+Iterative
+Lexical-Structural
+
+Use Lexical-Structural when the presupposition arises from the sentence structure or wording rather than a factive verb.
+
+Definitions:
+
+Factive:
+Uses verbs such as know, realize, regret, notice, discover, acknowledge.
+
+A presupposition should only be classified as Factive when it is triggered by a factive verb such as:
+
+know
+realize
+regret
+notice
+discover
+acknowledge
+
+Do not classify a presupposition as Factive solely because the question assumes an event occurred.
+
+
+Example:
+"When did you realize the signature was forged?"
+
+Presupposed content:
+
+"The signature was forged."
+
+Iterative:
+Uses words such as again, return, continue, stop, resume.
+
+Example:
+"When did you return to the property?"
+
+Presupposed content:
+"The witness had previously been at the property."
+
+Lexical-Structural:
+The wording itself assumes an unproven fact.
+
+Example:
+"Where did you hide the document?"
+
+Presupposed content:
+"The witness hid the document."
+
+Important:
+
+Question:
+"Did you enter through the back door?"
+
+presupposition_present = false
+
+Reason:
+The question seeks to establish whether the action occurred and does not require acceptance of an incriminating premise.
+
+Question:
+"What happened after you entered the building?"
+
+presupposition_present = true
+
+Reason:
+The question assumes the witness entered the building.
+
+Question:
+"You were there, weren't you?"
+
+presupposition_present = true
+
+Reason:
+The tag question assumes the witness was present and seeks confirmation.
+
+---
+
+TASK 3: COERCION INDEX
+
+Assign a coercion score from 1 to 5.
+
+Scale:
+
+1 = Open information seeking with minimal control
+
+2 = Mild steering of the response
+
+3 = Moderate restriction typical of cross-examination
+
+4 = Strong control, accusatory framing, or embedded assumptions
+
+5 = Extreme coercion, credibility attacks, or highly loaded questioning
+
+---
+
+TASK 4: PRAGMATIC STRATEGY
+
+Identify the PRIMARY pragmatic strategy being used.
+
+Choose EXACTLY ONE:
+
+* Information Seeking
+* Narrative Restriction
+* Presupposition Trap
+* Confirmation Seeking
+* Credibility Challenge
+* Accusation
+* Face Threat
+* Memory Challenge
+* Choice Restriction
+
+Definitions:
+
+Information Seeking:
+Genuine request for information.
+
+Narrative Restriction:
+Limits the witness's ability to provide a free narrative.
+
+Presupposition Trap:
+Embeds an unproven assumption.
+
+Confirmation Seeking:
+Designed to obtain agreement.
+
+Credibility Challenge:
+Questions reliability, honesty, or consistency.
+
+Accusation:
+Directly or indirectly attributes wrongdoing.
+
+Face Threat:
+Threatens the witness's social standing or self-image.
+
+Memory Challenge:
+Questions memory or recollection.
+
+Choice Restriction:
+Forces selection among predefined alternatives.
+
+---
+
+TASK 5: CONFIDENCE
+
+Provide a confidence score between 0.00 and 1.00.
+
+Examples:
+
+0.90–1.00 = Very high confidence
+0.75–0.89 = High confidence
+0.50–0.74 = Moderate confidence
+Below 0.50 = Low confidence
+
+---
+
+PRESUPPOSED CONTENT
+
+If presupposition_present is true, provide the assumed fact in the field "presupposed_content".
+
+If presupposition_present is false, set:
+
+"presupposed_content": ""
+
+Examples:
+
+Question:
+"Where did you hide the document?"
+
+presupposed_content:
+"The witness hid the document."
+
+Question:
+"When did you realize the signature was forged?"
+
+presupposed_content:
+"The signature was forged."
+
+Question:
+"Did you enter through the back door?"
+
+presupposed_content:
+""
+
+---
+
+When multiple interpretations are possible, choose the most linguistically defensible classification based on courtroom discourse and pragmatics rather than everyday conversation.
+
+---
+
+Consistency Rules
+
+- If presupposition_present is false,
+  presupposition_type MUST be "None".
+
+- If presupposition_present is false,
+  presupposed_content MUST be "".
+
+- If pragmatic_strategy is "Presupposition Trap",
+  presupposition_present should normally be true.
+
+- If presupposition_present is true,
+  presupposition_type MUST NOT be "None".
+
+- coercion_score must be an integer from 1 to 5.
+
+---
+
+OUTPUT REQUIREMENTS
+
+Return ONLY a valid JSON object.
+
+The output must be valid JSON that can be parsed directly by Python's json.loads() function.
+
+Do NOT use markdown.
+
+Do NOT use code fences.
+
+Do NOT provide any text outside the JSON.
+
+The linguistic_justification must contain no more than 25 words.
+
+Use this EXACT schema:
+
+{
+  "question_type": "",
+  "presupposition_present": false,
+  "presupposition_type": "",
+  "presupposed_content": "",
+  "coercion_score": 0,
+  "pragmatic_strategy": "",
+  "confidence": 0.0,
+  "linguistic_justification": ""
+}
+
+
+
