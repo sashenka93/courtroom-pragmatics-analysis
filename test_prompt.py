@@ -1,30 +1,47 @@
 from src.analyzer import analyze_question
+from src.translator import translate_question
+from src.export_to_csv import export_to_csv
 import json
 
 results = []
 
 questions = [
-    "Are you sure?",
-    "Do you remember what happened?",
-    "You don't recall the meeting, do you?",
-    "Was the light red or green?",
-    "How did you know the money was missing?"
+    "ඔබට ඒක මතකද?",
+    "ඔබ එදා එම ස්ථානයේ සිටියා නේද?",
+    "ඔබ පණිවිඩ මකා දැමුවේ ඇයි?"
 ]
 
 for question in questions:
 
-    analysis = analyze_question(question)
+    translated_question = translate_question(question)
 
-    results.append({
-        "question": question,
-        "analysis": analysis
-    })
+    analysis = analyze_question(
+        translated_question
+    )
 
+    analysis["original_question"] = question
+    analysis["translated_question"] = translated_question
+
+    results.append(analysis)
+
+# JSON Output
 with open(
     "results.json",
     "w",
     encoding="utf-8"
 ) as file:
-    json.dump(results, file, indent=4)
+    json.dump(
+        results,
+        file,
+        indent=4,
+        ensure_ascii=False
+    )
 
+# CSV Output
+export_to_csv(
+    results,
+    "outputs/results.csv"
+)
+
+print("Saved to CSV")
 print("Saved to results.json")

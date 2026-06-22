@@ -7,7 +7,8 @@ def export_to_csv(results, output_file):
         return
 
     fieldnames = [
-        "question",
+        "original_question",
+        "translated_question",
         "question_type",
         "presupposition_present",
         "presupposition_type",
@@ -22,7 +23,7 @@ def export_to_csv(results, output_file):
         output_file,
         "w",
         newline="",
-        encoding="utf-8"
+        encoding="utf-8-sig"
     ) as file:
 
         writer = csv.DictWriter(
